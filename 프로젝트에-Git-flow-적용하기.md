@@ -28,7 +28,7 @@ Repository는 크게 Upstream Repository, Origin Repository, Local Repository로
 # Git-flow 전략 살펴보기
 Git-flow의 전체적인 브랜치 구조는 주요 개발 브랜치인 `master` 와 `develop` 을 중심으로 하고, 기능 개발을 위한 `feature`, 배포를 위한 `release`, 긴급한 버그 수정을 위한 `hotfix` 브랜치로 구성됩니다.
 
-하지만 진행하는 프로젝트 특성상 `release` 브랜치와 `hotfix` 브랜치는 당장 필요하지 않다고 판단했습니다. 따라서 `main(master)`, `devlop`, `feature` 브랜치만 가져가도 충분할 것으로 판단했습니다. 
+하지만 진행하는 프로젝트 특성상 `release` 브랜치와 `hotfix` 브랜치는 당장 필요하지 않다고 판단했습니다. 따라서 `main(master)`, `develop`, `feature` 브랜치만 가져가도 충분할 것으로 판단했습니다. 
 
 저희 프로젝트의 일반적인 개발 흐름은 다음과 같을 것으로 예상됩니다. `feature` 브랜치를 사용하여 개발 기능을 독립적으로 관리하고 `develop` 브랜치로 병합하는 방식으로 진행합니다. 이후 `develop` 브랜치에서 필요한 시점에 `main` 브랜치로 병합하여 배포를 진행합니다.
 
