@@ -1,4 +1,4 @@
-<h1><a href="https://github.com/f-lab-edu/commerce-market.wiki.git">Home</a></h1>
+<h1><a href="https://github.com/f-lab-edu/commerce-market/wiki">Home</a></h1>
 <h1> 🗓️ Planning </h1>
     <ul>
         <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90-Git-flow-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0"> :octocat: Git Flow </a></li>
