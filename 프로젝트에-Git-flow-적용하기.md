@@ -45,9 +45,9 @@ Git-flow의 전체적인 브랜치 구조는 주요 개발 브랜치인 `master`
 4. 깃허브에서 `bfm-100_login` 브랜치를 `feature-user`에 merge하는 Pull Request를 생성합니다.
 5. 멘토님과 팀원에게 코드리뷰를 받고 Pull Request를 merge 합니다.
 
-### 2. develop 변경사항을 feature로 가져오기
+### 2. main 변경사항을 feature로 가져오기 - Rebase
 
-작업을 진행하게 되면 브랜치 수명은 되도록 짧게 가져가는 것이 좋지만 feature 브랜치에서 기능을 완료해야 할 작업들이 많다면 오래걸릴수 있습니다. 그러다보면 develop에 추가된 기능들이 필요한 경우가 생기게됩니다. 이때 feature 브랜치에 develop의 변경사항을 가져와야합니다.
+작업을 진행하게 되면 브랜치 수명은 되도록 짧게 가져가는 것이 좋지만 feature 브랜치에서 기능을 완료해야 할 작업들이 많다면 오래걸릴수 있습니다. 그러다보면 main에 추가된 기능들이 필요한 경우가 생기게됩니다. 이때 `feature` 브랜치에 `main`의 변경사항을 가져와야합니다.
 
-1. `feature-user` 브랜치에 `upstream/develop` 브랜치를 merge 합니다.
+1. `feature` 브랜치에 `upstream/main` 브랜치를 merge 합니다.
 2. `upstream/develop`의 변경사항이 merge된 `feature-user`를 upstream에 push 합니다.
