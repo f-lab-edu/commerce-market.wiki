@@ -1,5 +1,8 @@
 ![ERD](https://github.com/f-lab-edu/commerce-market/assets/96982575/9a866495-7bdd-4fa1-aa80-44fc06c9ef65)
 
+ERD PDF파일 첨부하겠습니다.
+[PDF파일](https://github.com/f-lab-edu/commerce-market/files/12504075/ERD.pdf)
+
 ### `product` : `cart`
 
 - `cart → product` **단방향 1:1**
