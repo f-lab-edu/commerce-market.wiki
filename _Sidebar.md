@@ -3,7 +3,7 @@
     <ul>
         <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90-Git-flow-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0"> :octocat: Git Flow </a></li>
         <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9C%A0%EC%8A%A4%EC%BC%80%EC%9D%B4%EC%8A%A4"> :gift:  Use Case </a></li>
-        <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%AA%A8%EB%8D%B8%EB%A7%81"> :balloon: 데이터베이스 모델링 </a></li>
+        <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%AA%A8%EB%8D%B8%EB%A7%81"> :balloon: 데이터베이스 설계 </a></li>
     </ul>
 <h1> Reference </h1>
     <details>
