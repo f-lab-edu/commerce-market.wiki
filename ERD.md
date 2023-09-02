@@ -1,7 +1,10 @@
-![ERD](https://github.com/f-lab-edu/commerce-market/assets/96982575/9a866495-7bdd-4fa1-aa80-44fc06c9ef65)
+
+![ERD](https://github.com/f-lab-edu/commerce-market/assets/96982575/ccd9571f-55b8-4785-a52b-08ef4a2c4fc6)
+
 
 ERD PDF파일 첨부하겠습니다.
-[PDF파일](https://github.com/f-lab-edu/commerce-market/files/12504075/ERD.pdf)
+[ERD.pdf](https://github.com/f-lab-edu/commerce-market/files/12504119/ERD.pdf)
+
 
 ### `product` : `cart`
 
