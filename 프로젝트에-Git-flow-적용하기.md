@@ -47,7 +47,16 @@ Git-flow의 전체적인 브랜치 구조는 주요 개발 브랜치인 `master`
 
 ### 2. main 변경사항을 feature로 가져오기 - Rebase
 
-작업을 진행하게 되면 브랜치 수명은 되도록 짧게 가져가는 것이 좋지만 feature 브랜치에서 기능을 완료해야 할 작업들이 많다면 오래걸릴수 있습니다. 그러다보면 main에 추가된 기능들이 필요한 경우가 생기게됩니다. 이때 `feature` 브랜치에 `main`의 변경사항을 가져와야합니다.
+작업을 진행하게 되면 브랜치 수명은 되도록 짧게 가져가는 것이 좋지만 feature 브랜치에서 기능을 완료해야 할 작업들이 많다면 오래걸릴 수 있습니다. 또한 main 브랜치에 추가된 기능들이 feature 브랜치에 필요한 경우가 생길 수 있습니다. 그럴 때는 main 브랜치의 변경사항을 feature 브랜치에 가져와야 합니다.
 
-1. `feature` 브랜치에 `upstream/main` 브랜치를 merge 합니다.
-2. `upstream/develop`의 변경사항이 merge된 `feature-user`를 upstream에 push 합니다.
+rebase를 사용하지 않는다면 여러 feature 브랜치가 main 브랜치로 merge되면서 커밋 그래프가 복잡해지고 커밋 이력을 확인할 때도 어렵게 될 수 있습니다. 커밋을 순차적으로 만들기 위해서 feature 브랜치의 작업 상태를 최신 상태로 변경할 수 있도록 rebase를 수행합니다.
+
+아래 그래프를 통해 rebase 했을 때 그래프가 얼마나 단순해지는지 확인할 수 있습니다.
+
+###### rebase를 했을때
+![스크린샷 2023-10-18 오후 1 09 02](https://github.com/f-lab-edu/commerce-market/assets/96982575/b31faddb-e364-45e9-b9fd-e13ab12a4305)
+
+###### rebase를 하지 않았을때
+![스크린샷 2023-10-18 오후 1 06 51](https://github.com/f-lab-edu/commerce-market/assets/96982575/f85a5417-a2cf-44fe-acfd-bf7f66217628)
+
+위와같이 rebase를 통해 커밋 그래프를 관리하게 되면 변경사항을 추적하기 쉽다는 장점이 있습니다.
