@@ -1,6 +1,6 @@
 
 # 서론
-이 프로젝트에서는 'OAuth 2.0 Authorization Code Grant' 방식을 활용하여 로그인을 구현했습니다. 이 문서에서는 다양한 로그인 방식 중 'OAuth'와 'Authorization Code Grant' 방식을 선택한 이유를 설명하고 로그인 기능을 시연할 것입니다.
+이 프로젝트에서는 `OAuth 2.0 Authorization Code Grant` 방식을 활용하여 로그인을 구현했습니다. 이 문서에서는 다양한 로그인 방식 중 `OAuth`와 `Authorization Code Grant` 방식을 선택한 이유를 설명하고 로그인 기능을 시연할 것입니다.
 
 # 로그인 방식 장단점 비교
 ### OAuth 2.0
