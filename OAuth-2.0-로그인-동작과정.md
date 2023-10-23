@@ -112,3 +112,69 @@ private User handleUserAuthentication(OAuth2User oAuth2User) {
 - 사용자가 인증되면, 해당 사용자의 정보를 세션에 저장합니다. 
     - 여기서 분산환경에서 발생할 수 있는 세션 불일치 문제를 해결하기 위해 외부 저장소(`redis`)를 활용했습니다.
     - 자세한 내용은 [링크](https://velog.io/@taebong98/%EB%8B%A4%EC%A4%91-%EC%84%9C%EB%B2%84-%ED%99%98%EA%B2%BD%EC%9D%98-%EC%84%B8%EC%85%98-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-%EA%B3%A0%EB%A0%A4%EC%82%AC%ED%95%AD)를 확인해주시면 감사하겠습니다.
+
+# 로그인 동작 과정 시연
+
+아래와 같이 세 가지 엔드포인트가 있습니다.
+
+### permitAll
+```java
+@GetMapping
+public PageResponseDto<ProductResponseDto> getProducts(@RequestParam int page, @RequestParam int size) {
+    // 내용 생략
+}
+```
+<img width="777" alt="permitAll" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/ad2cbeda-c5b7-4547-863c-f3bd1d12e347">
+
+- 상품(`product`)목록을 조회하는 메서드는 로그인 및 권한이 필요하지 않습니다.
+
+### ROLE_USER
+```java
+@GetMapping
+@PreAuthorize("isAuthenticated() and hasRole('ROLE_USER')")
+public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @RequestParam int page, @RequestParam int size) {
+    // 내용 생략
+}
+```
+- 장바구니(`cart`) 목록을 조회하려면 USER 권한이 필요합니다. 따라서 로그인 페이지로 리다이렉트 됩니다.
+- 로그인을 시도했을때 데이터베이스에 사용자가 존재하지 않으므로 사용자를 데이터베이스에 저장한 후 세션을 발급합니다. (`CustomOAuth2UserSerivce` 에서 커스터마이징)
+<img width="842" alt="스크린샷 2023-10-23 오후 3 01 13" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2e9d63d2-5895-43e7-b0fe-3004bc7597e2">
+
+
+> 본인의 장바구니가 아니면(`userId`가 일치하지 않으면) 예외가 발생하도록 처리했지만 시연 과정에서 이 부분은 고려하지 않겠습니다.
+
+### ROLE_ADMIN
+
+```java
+@GetMapping
+@PreAuthorize("isAuthenticated() and hasRole('ROLE_ADMIN')")
+public PageResponseDto<UserResponseDto> getAll(@RequestParam int page, @RequestParam int size) {
+    // 내용 생략
+}
+```
+- 사용자(`user`) 목록을 조회하는 메서드는 ADMIN 권한이 필요합니다.
+
+<img width="421" alt="스크린샷 2023-10-23 오후 3 03 03" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/28a27fb1-5357-43f5-8bcf-59271c6be35f">
+
+- 현재 로그인 된 사용자의 ROLE은 일반 사용자 권한입니다.(`ROLE_USER`)
+- 따라서 아래와 같이 ADMIN 권한이 필요한 엔드포인트로 접근이 제한됩니다.
+
+<br>
+
+<img width="1211" alt="스크린샷 2023-10-23 오후 3 11 54" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2191a9fc-8283-448b-863a-476409a303f8">
+
+- 세션정보를 가지고 있지만 Status Code 403이 반환됩니다.
+
+**ROLE을 ADMIN으로 변경**
+``` sql
+    update
+        market_user 
+    set
+        role=ADMIN 
+    where
+        id=1
+```
+
+<img width="1211" alt="스크린샷 2023-10-23 오후 3 10 03" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/174c4844-ff53-48b4-8304-79f2fbcba891">
+
+
