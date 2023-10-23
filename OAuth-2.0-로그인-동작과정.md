@@ -130,10 +130,10 @@ private User handleUserAuthentication(OAuth2User oAuth2User) {
 
 아래와 같이 세 가지 엔드포인트가 있습니다.
 
-### permitAll
+### "`/products`" - permitAll (상품 목록 조회)
 
 ``` java
-@GetMapping
+@GetMapping("/products")
 public PageResponseDto<ProductResponseDto> getProducts(@RequestParam int page, @RequestParam int size) {
     // 내용 생략
 }
@@ -142,7 +142,7 @@ public PageResponseDto<ProductResponseDto> getProducts(@RequestParam int page, @
 
 - 상품(`product`)목록을 조회하는 메서드는 로그인 및 권한이 필요하지 않습니다.
 
-### ROLE_USER
+### "`/carts`" - ROLE_USER (장바구니 목록 조회)
 ``` java
 @GetMapping
 @PreAuthorize("isAuthenticated() and hasRole('ROLE_USER')")
@@ -164,7 +164,7 @@ public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @Req
 - 만약 사용자가 존재하지 않는다면 insert 한 뒤 세션을 생성합니다.
 - 결과적으로 권한이 필요한 리소스에 정상적으로 접근이 가능합니다.
 
-### ROLE_ADMIN
+### "`/users`" ROLE_ADMIN (사용자 목록 조회)
 
 ``` java
 @GetMapping
