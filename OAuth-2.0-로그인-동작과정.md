@@ -143,10 +143,12 @@ public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @Req
 > 데이터베이스에 사용자 정보가 없으므로 OAuth2 사용자 정보를 insert
 
 <img width="842" alt="스크린샷 2023-10-23 오후 3 01 13" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2e9d63d2-5895-43e7-b0fe-3004bc7597e2">
+
 > 세션이 정상적으로 발급됨.
 
-USER 권한이 필요한 리소스에 접근하게 되면 사용자를 데이터베이스에서 조회하고 세션을 생성합니다. 만약 사용자가 존재하지 않는다면 insert 한 뒤 세션을 생성합니다.
-결과적으로 권한이 필요한 리소스에 정상적으로 접근이 가능합니다.
+- USER 권한이 필요한 리소스에 접근하게 되면 사용자를 데이터베이스에서 조회하고 세션을 생성합니다. 
+- 만약 사용자가 존재하지 않는다면 insert 한 뒤 세션을 생성합니다.
+- 결과적으로 권한이 필요한 리소스에 정상적으로 접근이 가능합니다.
 
 ### ROLE_ADMIN
 
