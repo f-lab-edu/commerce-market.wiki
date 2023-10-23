@@ -144,7 +144,7 @@ public PageResponseDto<ProductResponseDto> getProducts(@RequestParam int page, @
 
 ### "`/carts`" - ROLE_USER (장바구니 목록 조회)
 ``` java
-@GetMapping
+@GetMapping("/carts)
 @PreAuthorize("isAuthenticated() and hasRole('ROLE_USER')")
 public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @RequestParam int page, @RequestParam int size) {
     // 내용 생략
@@ -167,7 +167,7 @@ public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @Req
 ### "`/users`" ROLE_ADMIN (사용자 목록 조회)
 
 ``` java
-@GetMapping
+@GetMapping("/users)
 @PreAuthorize("isAuthenticated() and hasRole('ROLE_ADMIN')")
 public PageResponseDto<UserResponseDto> getAll(@RequestParam int page, @RequestParam int size) {
     // 내용 생략
