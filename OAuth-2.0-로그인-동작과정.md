@@ -130,7 +130,7 @@ private User handleUserAuthentication(OAuth2User oAuth2User) {
 
 아래와 같이 세 가지 엔드포인트가 있습니다.
 
-### "`/products`" - permitAll (상품 목록 조회)
+### `/products` - permitAll (상품 목록 조회)
 
 ``` java
 @GetMapping("/products")
@@ -142,66 +142,36 @@ public PageResponseDto<ProductResponseDto> getProducts(@RequestParam int page, @
 
 - 상품(`product`)목록을 조회하는 메서드는 로그인 및 권한이 필요하지 않습니다.
 
-### "`/carts`" - ROLE_USER (장바구니 목록 조회)
+### `"/carts"` - ROLE_USER (장바구니 목록 조회)
 ``` java
-@GetMapping("/carts)
+@GetMapping("/carts")
 @PreAuthorize("isAuthenticated() and hasRole('ROLE_USER')")
 public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @RequestParam int page, @RequestParam int size) {
     // 내용 생략
 }
 ```
-- 장바구니(`cart`) 목록을 조회하려면 USER 권한이 필요합니다. 따라서 "`/carts`" 엔드포인트로 접근하면 로그인 페이지로 리다이렉트 됩니다.
 
-<img width="321" alt="스크린샷 2023-10-23 오후 3 17 14" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/9f86db04-ec86-486f-9f55-2665d11799a1">
+![ROLE_USER 시연](https://github.com/f-lab-edu/commerce-market/assets/96982575/66520747-4ff0-4fad-8584-f33232ffdb15)
 
-> 데이터베이스에 사용자 정보가 없으므로 OAuth2 사용자 정보를 insert
-
-<br>
-
-<img width="842" alt="스크린샷 2023-10-23 오후 3 01 13" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2e9d63d2-5895-43e7-b0fe-3004bc7597e2">
-
-> 세션이 정상적으로 발급됨.
 
 - USER 권한이 필요한 리소스에 접근하게 되면 사용자를 데이터베이스에서 조회하고 세션을 생성합니다.
-- 만약 사용자가 존재하지 않는다면 insert 한 뒤 세션을 생성합니다.
+- 만약 사용자가 존재하지 않으면 데이터베이스에 insert 하고 세션을 생성합니다.
 - 결과적으로 권한이 필요한 리소스에 정상적으로 접근이 가능합니다.
 
-### "`/users`" ROLE_ADMIN (사용자 목록 조회)
+### `"/users"` -  ROLE_ADMIN (사용자 목록 조회)
 
 ``` java
-@GetMapping("/users)
+@GetMapping("/users")
 @PreAuthorize("isAuthenticated() and hasRole('ROLE_ADMIN')")
 public PageResponseDto<UserResponseDto> getAll(@RequestParam int page, @RequestParam int size) {
     // 내용 생략
 }
 ```
-- 사용자(`user`) 목록을 조회하는 메서드는 ADMIN 권한이 필요합니다.
 
-<img width="421" alt="스크린샷 2023-10-23 오후 3 03 03" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/28a27fb1-5357-43f5-8bcf-59271c6be35f">
+![11 drawio](https://github.com/f-lab-edu/commerce-market/assets/96982575/55a5102f-38df-40c5-89ee-7f3a484145cb)
 
-- 현재 로그인 된 사용자의 ROLE은 일반 사용자 권한입니다.(`ROLE_USER`)
-- 따라서 아래와 같이 ADMIN 권한이 필요한 엔드포인트로 접근이 제한됩니다.
-
-<br>
-
-<img width="1211" alt="스크린샷 2023-10-23 오후 3 11 54" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2191a9fc-8283-448b-863a-476409a303f8">
-
-- 세션정보를 가지고 있지만 Status Code 403이 반환됩니다.
-
-<br>
-
-**ROLE을 ADMIN으로 변경**
-``` sql
-    update
-        market_user 
-    set
-        role=ADMIN 
-    where
-        id=1
-```
-
-<br>
-
-<img width="1211" alt="스크린샷 2023-10-23 오후 3 10 03" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/174c4844-ff53-48b4-8304-79f2fbcba891">
-
+- 로그인한 사용자의 ROLE은 모두 일반 사용자 권한입니다.(`ROLE_USER`)
+- `"/users"` 엔드포인트에 접근하기 위해서 관리자 권한이 필요합니다. 즉 일반 사용자 권한을 갖고 있는 사용자는 `"/users"` 엔드포인트로 접근할 수 없습니다.
+- 별도의 메서드 호출을 통해 사용자 ROLE을 관리자 권한으로 변경합니다.
+- 관리자 ROLE을 가지고 있기 때문에 `"/users"` 엔드포인트로 접근이 가능합니다.
 
