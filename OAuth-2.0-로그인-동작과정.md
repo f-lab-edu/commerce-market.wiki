@@ -156,6 +156,8 @@ public PageResponseDto<CartResponseDto> getCarts(@RequestParam long userId, @Req
 
 > 데이터베이스에 사용자 정보가 없으므로 OAuth2 사용자 정보를 insert
 
+<br>
+
 <img width="842" alt="스크린샷 2023-10-23 오후 3 01 13" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/2e9d63d2-5895-43e7-b0fe-3004bc7597e2">
 
 > 세션이 정상적으로 발급됨.
@@ -186,6 +188,8 @@ public PageResponseDto<UserResponseDto> getAll(@RequestParam int page, @RequestP
 
 - 세션정보를 가지고 있지만 Status Code 403이 반환됩니다.
 
+<br>
+
 **ROLE을 ADMIN으로 변경**
 ``` sql
     update
@@ -195,6 +199,8 @@ public PageResponseDto<UserResponseDto> getAll(@RequestParam int page, @RequestP
     where
         id=1
 ```
+
+<br>
 
 <img width="1211" alt="스크린샷 2023-10-23 오후 3 10 03" src="https://github.com/f-lab-edu/commerce-market/assets/96982575/174c4844-ff53-48b4-8304-79f2fbcba891">
 
