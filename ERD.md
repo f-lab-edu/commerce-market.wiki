@@ -1,7 +1,5 @@
 
-![스크린샷 2023-09-02 오후 11 27 41](https://github.com/f-lab-edu/commerce-market/assets/96982575/26c6e547-77c6-49b5-ba70-8a2ba7c850a5)
-
-[ERD.pdf](https://github.com/f-lab-edu/commerce-market/files/12504159/ERD.pdf)
+![ERD](https://github.com/f-lab-edu/commerce-market/assets/96982575/86933de7-6507-41cd-999b-0b84e70ed5ef)
 
 
 ### `product` : `cart`
