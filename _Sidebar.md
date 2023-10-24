@@ -11,7 +11,7 @@
 
 <h1> Business </h1>
     <ul>
-        <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/OAuth-2.0-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EB%8F%99%EC%9E%91%EA%B3%BC%EC%A0%95">로그인</a></li>
+        <li><a href="https://github.com/f-lab-edu/commerce-market/wiki/OAuth-2.0-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EB%8F%99%EC%9E%91%EA%B3%BC%EC%A0%95">[OAuth 2.0] 로그인</a></li>
     </ul>
 
 <h1> Reference </h1>
